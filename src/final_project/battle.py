@@ -44,10 +44,7 @@ def rps(player:Player, enemy:Enemy) -> int:
 
     enemy_rps_choice = enemy.rps_choice()
     rts_outcome = determine_rps_winner(player_rps_choice, enemy_rps_choice)
-    return rts_outcome_map # 1 for player win, 2 for enemy  win, 3 for draw
-    
-
-    
+    return rts_outcome_map # 1 for player win, 2 for enemy  win, 3 for draw    
 
 
 def battle(player:Player):

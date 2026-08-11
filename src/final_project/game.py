@@ -1,46 +1,53 @@
 # python ./final_project/game.py
+# ============================================================
+# PROVIDED FILE - DO NOT MODIFY
+# ============================================================
+#
+# This file controls the overall flow of the game.
+# Complete the functions in the other project files so that
+# this program runs correctly.
+#
+# Run the completed game with:
+# python game.py
+# ============================================================
 from game_utils import Player
+from greet import initialize_player
+from town import chose_what_to_do
+from store import shop
+from inn import rest
+from battle_ground import battle
 
 
-
-
-
-
-def check_name_validity(player_name:str) -> bool:
-    return True if player_name.isalpha() else False
-
-def shop():
-    pass
+def you_win(player: Player):
+    print(f"\nCongratulations, {player.name}!")
+    print("You obtained the Crown of the Three Hands!")
+    print("You win the game!")
+    input("Press Enter to exit...")
+    exit()
 
 
 def main():
-    # Get Player's Name
-    player_name = input(GREETING_MESSAGE)
-    
-    is_name_valid = check_name_validity(player_name)
-    while not is_name_valid:
-        player_name = input(GREETING_REPEAT)
-        is_name_valid = check_name_validity(player_name)
+    # 
+    player = initialize_player()
 
-    # initialize the player now that we have their name
-    player = Player()
+    while not player.has_crown:
+        # ask player if they want to battle, shop, or quit
+        game_state = chose_what_to_do(player)
 
-    # ask player if they want to battle, shop, or quit
-    game_state = ""
-    while game_state != "exit":
-        game_state = input(MAIN_SCREEN.replace("~PLAYERNAME~", player_name))
+        # if they choose battle, they play rock paper scissors.
+        if game_state == "1": 
+            shop(player)
+        elif game_state == "2": 
+            battle(player)
+        elif game_state == "3": 
+            rest(player)
+        elif game_state == "exit": 
+            print("Thanks for playing. Sorry to see you leave!")
+            input("Press Enter to exit...")
+            exit()
 
-        if game_state not in VALID_MAIN_CHOICES:
-            print("Sorry, please enter a number 1, 2 or 3.")
-            continue
-        
-        if game_state == "1":
-            shop()
+    you_win(player)
 
-        elif game_state == "2":
-            battle()
-
-    # if they choose battle, they play rock paper scissors. 
 
 if __name__=="__main__":
     main()

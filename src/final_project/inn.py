@@ -3,6 +3,7 @@
 # Complete each function below according to its docstring.
 # Do not change the provided function names or parameters.
 # ============================================================
+
 from game_utils import Player
 from text import (
     INN_MESSAGE,
@@ -34,4 +35,50 @@ def rest(player: Player):
     Args:
         player: The Player object representing the current player.
     """
-    pass
+
+    # Keep the player in the inn until they choose to leave
+    # or cannot afford to stay.
+    is_player_inning = True
+
+    while is_player_inning:
+
+        # Ask the player whether they want to rest or leave.
+        player_inn_choice = ...
+
+        # Validate the player's choice.
+        while ...:
+            player_inn_choice = ...
+
+        # Choice "1" means the player wants to rest.
+        if ...:
+
+            # Check whether the player has enough gold.
+            # HINT: look at the player class' attributes.
+            if ...:
+
+                # Pay for the room.
+                # HINT: Look at the methods available in the Player class.
+                ...
+
+                # Restore the player's health to full.
+                # HINT: Look at the methods available in the Player class.
+                ...
+
+                print("You stay the night at the inn.")
+                print("Your health is back to full!")
+
+            else:
+                print("You don't have enough gold to rest here!")
+                print("You leave the inn.")
+
+                # End the inn loop.
+                is_player_inning = ...
+
+        # Choice "2" means the player wants to leave.
+        elif ...:
+            print("You leave the inn.")
+
+            # End the inn loop.
+            is_player_inning = ...
+
+        input("Press Enter to continue...")

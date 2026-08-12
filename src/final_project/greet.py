@@ -3,6 +3,7 @@
 # Complete each function below according to its docstring.
 # Do not change the provided function names or parameters.
 # ============================================================
+
 import random
 
 from game_utils import Player
@@ -43,6 +44,11 @@ def check_name_validity(player_name: str) -> bool:
         True if the name contains only letters.
         False otherwise.
     """
+
+    # HINT:
+    # Remember the string method:
+    # my_string.isalpha()
+
     pass
 
 
@@ -63,7 +69,23 @@ def randomize_stats() -> dict[str, int]:
 
         Each key should store its randomly generated integer value.
     """
-    pass
+
+    # HINT:
+    # Use random.randint(low, high)
+    # and the constants imported above.
+
+    starting_money = ...
+    starting_health = ...
+    starting_min_dmg = ...
+    starting_max_dmg = ...
+
+    # Return a dictionary containing the four values above.
+    return {
+        "money": ...,
+        "health": ...,
+        "min_damage": ...,
+        "max_damage": ...,
+    }
 
 
 def display_stats(stats: dict[str, int]):
@@ -80,7 +102,19 @@ def display_stats(stats: dict[str, int]):
         stats: A dictionary containing the player's generated
                starting statistics.
     """
-    pass
+
+    # HINT:
+    # "Display" means print.
+    #
+    # Dictionary values can be accessed like:
+    # stats["money"]
+
+    print(WIZARD_STATS_MESSAGE)
+
+    print(...)
+    print(...)
+    print(...)
+    print(...)
 
 
 def wizard_reroll(player_name: str) -> dict[str, int]:
@@ -91,7 +125,7 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
     letter from their name. The number of letters in the player's
     name determines how many times they can reject a set of stats
     before losing the game.
-    
+
     The function should:
     1. Generate a set of random starting statistics.
     2. Display the statistics to the player.
@@ -108,7 +142,47 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
     Returns:
         A dictionary containing the accepted starting statistics.
     """
-    pass
+
+    # The player begins with one letter for each character
+    # in their name.
+    letters_remaining = ...
+
+    # Generate the first set of stats.
+    stats = ...
+
+    # Keep going until the player accepts their stats
+    # or runs out of letters.
+    while True:
+
+        # Display the current stats.
+        ...
+
+        print(f"\nLetters remaining: {letters_remaining}")
+
+        # Ask the player whether they want to keep or reroll.
+        choice = ...
+
+        # Validate the player's choice.
+        while ...:
+            choice = ...
+
+        # Choice "1" means keep the current stats.
+        if ...:
+            return ...
+
+        # Otherwise, the player chose to reroll.
+        letters_remaining -= ...
+
+        print(WIZARD_REROLL_MESSAGE)
+
+        # If no letters remain, the game ends.
+        if ...:
+            print(WIZARD_GAME_OVER_MESSAGE)
+            input("Press Enter to exit...")
+            exit()
+
+        # Generate a new set of stats for the next loop.
+        stats = ...
 
 
 def initialize_player() -> Player:
@@ -129,4 +203,31 @@ def initialize_player() -> Player:
         A Player object containing the player's name and
         starting statistics.
     """
-    pass
+
+    # Ask for the player's name.
+    player_name = ...
+
+    # Check whether the name is valid.
+    is_name_valid = ...
+
+    # Keep asking until a valid name is entered.
+    while ...:
+        player_name = ...
+        is_name_valid = ...
+
+    # Generate and accept the player's starting stats.
+    stats = wizard_reroll(player_name)
+
+    # Create the Player object.
+    #
+    # HINT:
+    # The values you need are stored in the stats dictionary.
+    player = Player(
+        name=...,
+        money=...,
+        max_health=...,
+        min_damage=...,
+        max_damage=...,
+    )
+
+    return ...

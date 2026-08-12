@@ -3,6 +3,7 @@
 # Complete each function below according to its docstring.
 # Do not change the provided function names or parameters.
 # ============================================================
+
 import random
 
 from game_utils import Player, Enemy
@@ -42,7 +43,27 @@ def check_if_win_or_dead(
         - "enemy" if the player has been defeated
         - an empty string if the battle is still continuing
     """
-    pass
+
+    # Start by assuming the fight is still going.
+    fights_over = False
+    winner = ""
+
+    # If the enemy has no health left,
+    # the player won.
+    # HINT: look at what attributes the enemy has
+    if ...:
+        fights_over = ...
+        winner = ...
+
+    # Otherwise, if the player has no health left,
+    # the enemy won.
+    # HINT: look at what attributes the player has
+    elif ...:
+        fights_over = ...
+        winner = ...
+
+    # Return BOTH values as a tuple.
+    return ..., ...
 
 
 def fight_or_run(player: Player, enemy: Enemy) -> str:
@@ -65,7 +86,25 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     Returns:
         The player's validated fight-or-run choice as a string.
     """
-    pass
+
+    # Start with the provided fight message.
+    fight_message = FIGHT_RUN_MESSAGE
+
+    # Replace the placeholders in the message.
+    #
+    # HINT: look at the fight_run_message
+    # my_string.replace("old text", "new text")
+    fight_message = ...
+    fight_message = ...
+
+    # Ask the player whether they want to fight or run.
+    fight_run_choice = ...
+
+    # Validate the player's choice.
+    while ...:
+        fight_run_choice = ...
+
+    return ...
 
 
 def determine_rps_winner(
@@ -90,8 +129,49 @@ def determine_rps_winner(
         1 if the player wins.
         2 if the enemy wins.
         3 if the round is a draw.
+        note we are returning integers not strings.
     """
-    pass
+
+    # RPS_MAP converts the numbers 1, 2, and 3
+    # into the words Rock, Paper, and Scissors.
+    player_choice_text = RPS_MAP[...]
+    enemy_choice_text = RPS_MAP[...]
+
+    print()
+    print(f"You picked: {player_choice_text}")
+    print(f"They picked: {enemy_choice_text}")
+    print()
+
+    # If both choices are the same, it is a draw.
+    if ...:
+        print(f"You both chose {player_choice_text}")
+        return ...
+
+    # Otherwise, check all three ways the player can win.
+    elif (
+        # Rock beats Scissors
+        (...)
+        or
+        # Paper beats Rock
+        (...)
+        or
+        # Scissors beat Paper
+        (...)
+    ):
+        print(
+            f"You win! {player_choice_text} "
+            f"beats {enemy_choice_text}"
+        )
+        return ...
+
+    # If it was not a draw and the player did not win,
+    # the enemy must have won.
+    else:
+        print(
+            f"You lose! {enemy_choice_text} "
+            f"beats {player_choice_text}"
+        )
+        return ...
 
 
 def handle_outcome(
@@ -122,7 +202,40 @@ def handle_outcome(
         player: The Player object representing the current player.
         enemy: The Enemy object representing the current enemy.
     """
-    pass
+
+    # Outcome 1 means the player won the RPS round.
+    # HINT: remember that rps_outcome is a string input to this function
+    if ...:
+
+        # Generate damage using the player's damage range.
+        dmg_amount = random.randint(
+            ...,
+            ...
+        )
+
+        print(f"You deal {dmg_amount} damage to the enemy!")
+
+        # Apply damage to the enemy.
+        # HINT: Look at the Enemy methods in game_utils.py.
+        ...
+
+    # Outcome 2 means the enemy won the RPS round.
+    elif ...:
+
+        # Generate damage using the enemy's damage range.
+        dmg_amount = random.randint(
+            ...,
+            ...
+        )
+
+        print(f"You take {dmg_amount} damage!")
+
+        # Apply damage to the player.
+        ...
+
+    # Outcome 3 is a draw, so no damage occurs.
+    elif ...:
+        pass
 
 
 def rps(player: Player, enemy: Enemy) -> int:
@@ -146,7 +259,26 @@ def rps(player: Player, enemy: Enemy) -> int:
         2 if the enemy wins.
         3 if the round is a draw.
     """
-    pass
+
+    # Ask the player to choose Rock, Paper, or Scissors.
+    player_rps_choice = ...
+
+    # Validate the player's choice.
+    while ...:
+        player_rps_choice = ...
+
+    # The player's input is currently a string.
+    # Convert it to an integer.
+    player_rps_choice = ...
+
+    # Ask the Enemy object to generate its RPS choice.
+    # HINT: Look at the Enemy methods in game_utils.py.
+    enemy_rps_choice = ...
+
+    # Determine who won the round.
+    rps_outcome = ...
+
+    return ...
 
 
 def flee():
@@ -154,7 +286,8 @@ def flee():
     Display a message indicating that the player fled the battle
     and returned to town.
     """
-    pass
+
+    print(...)
 
 
 def defeat():
@@ -167,7 +300,16 @@ def defeat():
     3. Pause until the player presses Enter.
     4. End the program.
     """
-    pass
+
+    print(...)
+    print(...)
+
+    # Pause before ending the program.
+    # Hint: use an input() without assignment
+    ...
+
+    # End the program.
+    exit()
 
 
 def victory(player: Player, enemy: Enemy):
@@ -184,7 +326,19 @@ def victory(player: Player, enemy: Enemy):
         player: The Player object representing the current player.
         enemy: The defeated Enemy object.
     """
-    pass
+
+    print()
+
+    # Display the defeated enemy's name.
+    print(...)
+
+    # Generate a random reward from 5 through 10 gold.
+    gold = ...
+
+    print(...)
+
+    # Add the reward to the player's money.
+    player.money += ...
 
 
 #######################################################
@@ -216,4 +370,58 @@ def battle(player: Player):
     Args:
         player: The Player object representing the current player.
     """
-    pass
+
+    # Create the enemy for this battle.
+    enemy = Enemy(
+        name=...,
+        health=...,
+        min_damage=...,
+        max_damage=...
+    )
+
+    # Ask the player whether they want to fight or run.
+    fight_run_choice = ...
+
+    # Start by assuming that the fight is still going
+    # and that there is no winner yet.
+    fights_over = False
+    winner = ""
+
+    # Continue until the battle ends.
+    while not fights_over:
+
+        # Choice "1" means fight.
+        if ...:
+
+            # Play one RPS round.
+            rps_outcome = ...
+
+            # Apply damage based on the outcome.
+            ...
+
+        # Choice "2" means run.
+        elif ...:
+
+            # Display the flee message.
+            ...
+
+            # End the battle loop.
+            fights_over = ...
+            break
+
+        # Check whether either character has reached zero health.
+        fights_over, winner = ...
+
+        # Pause between rounds if the battle is still going.
+        if not fights_over:
+            input("Press Enter to continue...")
+
+    # Handle the final result.
+    if winner == ...:
+        ...
+
+    elif winner == ...:
+        ...
+
+    # Pause before returning to town.
+    input("Press Enter to continue...")

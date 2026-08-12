@@ -3,6 +3,7 @@
 # Complete each function below according to its docstring.
 # Do not change the provided function names or parameters.
 # ============================================================
+
 from text import (
     MAIN_SCREEN,
     VALID_MAIN_CHOICES,
@@ -37,7 +38,38 @@ def display_stats(player: Player):
     Args:
         player: The Player object representing the current player.
     """
-    pass
+
+    # Display the player's current stats.
+    # HINT: Look at the attributes available in the Player class.
+    print(f"Money:      {...}")
+    print(f"Health:     {...}")
+    print(f"Min Damage: {...}")
+    print(f"Max Damage: {...}")
+
+    # Only display INVENTORY if the player owns at least one item.
+    #
+    # HINT:
+    # Use "or" to check the player's item attributes.
+    if (...):
+        print("\nINVENTORY:")
+
+        # Check each item separately.
+        # If the player owns it, display its name.
+
+        if ...:
+            print("- Weighted Rock")
+
+        if ...:
+            print("- Paper Armor")
+
+        if ...:
+            print("- Sharpened Scissors")
+
+        if ...:
+            print("- Crown of the Three Hands")
+
+    # Pause before returning to the town menu.
+    input("\nPress Enter to continue...")
 
 
 def chose_what_to_do(player: Player) -> str:
@@ -60,4 +92,25 @@ def chose_what_to_do(player: Player) -> str:
     Returns:
         The player's validated menu choice as a string.
     """
-    pass
+
+    # First, display the player's stats and inventory.
+    ...
+
+    # MAIN_SCREEN contains the placeholder:
+    # ~PLAYERNAME~
+    #
+    # Replace it with the player's actual name.
+    #
+    # HINT:
+    # my_string.replace("old text", "new text")
+    main_message = ...
+
+    # Display the menu and get the player's choice.
+    game_state = ...
+
+    # Validate the player's choice.
+    while ...:
+        game_state = ...
+
+    # Return the validated choice to game.py.
+    return ...

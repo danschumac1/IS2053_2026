@@ -4,6 +4,7 @@
 # Formula:
 # distance = speed * time
 
+# when teaching this, first don't include "float() wrapper"
 speed = float(input("Enter your speed in miles per hour: "))
 time = float(input("Enter the number of hours traveled: "))
 

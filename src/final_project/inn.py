@@ -18,24 +18,33 @@ def rest(player: Player):
     Allow the player to visit the inn and restore their health.
 
     The function should:
-    1. Display the inn menu and ask the player whether they want
-       to rest or leave.
-    2. Validate the player's choice.
-    3. If the player chooses to rest:
-       - Check whether they have enough gold.
-       - Subtract the inn price from their gold.
-       - Restore their health to full.
+    1. Display the inn menu and ask whether the player wants
+       to rest ("1") or leave ("2").
+    2. Continue asking until a valid choice is entered.
+       Invalid choices must not change the player's gold or health.
+    3. If the player chooses to rest and has at least INN_PRICE gold:
+       - Subtract INN_PRICE from their gold.
+       - Restore their current health to their maximum health.
        - Display a message confirming that they rested.
-    4. If the player does not have enough gold:
+       - Keep the player in the inn.
+    4. If the player chooses to rest without enough gold:
        - Display a message explaining that they cannot afford the inn.
+       - Leave their gold and health unchanged.
        - Send the player out of the inn.
-    5. If the player chooses to leave, exit the inn.
-    6. Continue displaying the inn menu until the player leaves.
+    5. If the player chooses to leave:
+       - Display a departure message.
+       - Leave their gold and health unchanged.
+       - Exit the inn.
+    6. Pause for Enter after each valid action, including leaving
+       or being unable to afford rest.
+    7. Repeat the menu while the player remains in the inn.
+
+    Resting costs INN_PRICE gold even when health is already full.
+    A player with exactly INN_PRICE gold can rest.
 
     Args:
         player: The Player object representing the current player.
     """
-
     # Keep the player in the inn until they choose to leave
     # or cannot afford to stay.
     is_player_inning = True

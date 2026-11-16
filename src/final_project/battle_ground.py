@@ -3,7 +3,7 @@
 # Complete each function below according to its docstring.
 # Do not change the provided function names or parameters.
 # ============================================================
-
+import sys
 import random
 
 from game_utils import Player, Enemy
@@ -93,6 +93,8 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     # Replace the placeholders in the message.
     #
     # HINT: look at the fight_run_message
+    # Replace ~ENEMYNAME~ with the enemy's name.
+    # Replace ~HEALTH~ with the player's current health as a string.
     # my_string.replace("old text", "new text")
     fight_message = ...
     fight_message = ...
@@ -204,7 +206,7 @@ def handle_outcome(
     """
 
     # Outcome 1 means the player won the RPS round.
-    # HINT: remember that rps_outcome is a string input to this function
+    # HINT: rps_outcome is an integer: 1 = player wins, 2 = enemy wins, 3 = draw.
     if ...:
 
         # Generate damage using the player's damage range.
@@ -309,7 +311,7 @@ def defeat():
     ...
 
     # End the program.
-    exit()
+    sys.exit()
 
 
 def victory(player: Player, enemy: Enemy):
@@ -354,7 +356,7 @@ def battle(player: Player):
        - 6 health
        - minimum damage of 1
        - maximum damage of 3
-    2. Ask the player whether they want to fight or run.
+    2. Ask the player once whether they want to fight or run.
     3. If the player runs:
        - call flee()
        - end the battle
@@ -362,7 +364,7 @@ def battle(player: Player):
        - repeatedly play Rock-Paper-Scissors rounds
        - apply the result of each round
        - check whether the player or enemy has been defeated
-    5. Continue until the player runs or someone reaches zero health.
+    5. If the player chooses to fight, continue until either the player or enemy has health of 0 or less.
     6. If the player is defeated, call defeat().
     7. If the enemy is defeated, call victory().
     8. Pause before returning to the town.

@@ -1,1 +1,24 @@
 /admin/
+01_*
+02_*
+03_*
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated grading reports
+grade_report.txt
+grade_report.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Instructor grader
+/src/final_project/_grader.py

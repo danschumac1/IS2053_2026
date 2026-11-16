@@ -10,6 +10,7 @@
 # Run the completed game with:
 # python game.py
 # ============================================================
+import sys
 from game_utils import Player
 from greet import initialize_player
 from town import chose_what_to_do
@@ -27,7 +28,6 @@ def you_win(player: Player):
 
 
 def main():
-    # 
     player = initialize_player()
 
     while not player.has_crown:
@@ -44,10 +44,10 @@ def main():
         elif game_state == "exit": 
             print("Thanks for playing. Sorry to see you leave!")
             input("Press Enter to exit...")
-            exit()
+            sys.exit()
 
     you_win(player)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

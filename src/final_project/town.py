@@ -23,8 +23,10 @@ def display_stats(player: Player):
     - minimum damage
     - maximum damage
 
-    If the player owns at least one item, also display an
-    INVENTORY section.
+    If at least one item is owned, display an INVENTORY heading
+    followed by only the items whose ownership flags are True.
+    If no items are owned, do not display the INVENTORY heading.
+    Displaying information must not change any player attributes.
 
     The inventory should display each item the player currently owns:
     - Weighted Rock
@@ -90,7 +92,11 @@ def chose_what_to_do(player: Player) -> str:
         player: The Player object representing the current player.
 
     Returns:
-        The player's validated menu choice as a string.
+        The validated choice as a string:
+        - "1" for shopping
+        - "2" for fighting
+        - "3" for resting
+        - "exit" for quitting
     """
 
     # First, display the player's stats and inventory.

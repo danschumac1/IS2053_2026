@@ -26,47 +26,60 @@ def shop(player: Player):
     Allow the player to visit the store and purchase items.
 
     The function should:
-    1. Display the store menu and ask the player what they want to buy.
-    2. Validate the player's choice.
-    3. Continue displaying the store menu until the player leaves
-       or purchases the crown.
+    1. Display the store menu and ask what the player wants to buy.
+    2. Continue asking until a valid choice is entered.
+       Invalid choices must not change the player's gold,
+       inventory, health, or damage.
+    3. Process the selected purchase or leave action.
+    4. Repeat the menu until the player leaves or purchases the crown.
 
     The store contains the following items:
 
-    Weighted Rock:
+    Choice "1": Weighted Rock
         - Costs ROCK_PRICE gold.
         - Can only be purchased once.
-        - Increases the player's minimum damage by
-          ROCK_MIN_DAMAGE_BONUS.
+        - Set player.has_weighted_rock to True.
+        - Increase minimum damage by ROCK_MIN_DAMAGE_BONUS.
 
-    Paper Armor:
+    Choice "2": Paper Armor
         - Costs PAPER_PRICE gold.
         - Can only be purchased once.
-        - Increases the player's maximum health by
-          PAPER_MAX_HEALTH_BONUS.
+        - Set player.has_paper_armor to True.
+        - Increase maximum health by PAPER_MAX_HEALTH_BONUS.
+        - Leave current health unchanged.
 
-    Sharpened Scissors:
+    Choice "3": Sharpened Scissors
         - Costs SCISSORS_PRICE gold.
         - Can only be purchased once.
-        - Increases the player's maximum damage by
-          SCISSORS_MAX_DAMAGE_BONUS.
+        - Set player.has_sharpened_scissors to True.
+        - Increase maximum damage by SCISSORS_MAX_DAMAGE_BONUS.
 
-    Crown of the Three Hands:
+    Choice "4": Crown of the Three Hands
         - Costs CROWN_PRICE gold.
-        - Purchasing the crown is the win condition for the game.
-        - Set the player's crown status to True.
-        - The player should immediately leave the store after
-          purchasing the crown.
+        - Can only be purchased once.
+        - Set player.has_crown to True.
+        - Immediately leave the store after a successful purchase.
+          The main game handles displaying the win message.
 
-    For each purchase:
-        - Check whether the player already owns the item when applicable.
-        - Check whether the player has enough gold.
-        - Subtract the item's price from the player's gold.
-        - Update the player's inventory or statistics.
-        - Display an appropriate message.
+    For each purchase attempt:
+        - Check whether the player already owns the item first.
+        - If already owned, display an appropriate message.
+        - Otherwise, check whether the player has at least the price.
+          A player with exactly the required gold can buy the item.
+        - If affordable, subtract the price exactly once and apply
+          the item's ownership flag and bonus, when applicable.
+        - Display a message confirming a successful purchase.
+        - If unaffordable, display an insufficient-gold message.
+        - Rejected purchases must leave all player attributes unchanged.
 
-    If the player chooses to leave:
+    Choice "5": Leave
+        - Display a departure message.
+        - Leave all player attributes unchanged.
         - Exit the store and return to the main game.
+
+    Pause for Enter after each purchase attempt while the player
+    remains in the store, including unsuccessful attempts.
+    Do not pause when leaving or successfully purchasing the crown.
 
     Args:
         player: The Player object representing the current player.

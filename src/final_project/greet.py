@@ -4,6 +4,7 @@
 # Do not change the provided function names or parameters.
 # ============================================================
 
+import sys
 import random
 
 from game_utils import Player
@@ -121,20 +122,23 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
     """
     Allow the player to accept or reroll their starting statistics.
 
-    Each time the player rerolls their statistics, they lose one
-    letter from their name. The number of letters in the player's
-    name determines how many times they can reject a set of stats
-    before losing the game.
+    The player starts with one remaining letter per character
+    in their name. Each reroll request consumes one letter.
+    The player's actual name remains unchanged.
+
+    Example: "Sam" allows two successful rerolls.
+    Requesting a third reroll ends the game.
 
     The function should:
-    1. Generate a set of random starting statistics.
-    2. Display the statistics to the player.
-    3. Ask whether the player wants to keep or reroll them.
-    4. Validate the player's choice.
-    5. Return the statistics if the player chooses to keep them.
-    6. Remove one remaining letter each time the player rerolls.
-    7. Generate new statistics after each reroll.
-    8. End the game if the player runs out of letters.
+    1. Generate and display random starting statistics.
+    2. Ask whether the player wants to keep or reroll them.
+    3. Keep asking until a valid choice is entered.
+       Invalid choices do not consume letters or regenerate stats.
+    4. Return the current statistics if the player chooses "1".
+    5. If the player chooses "2", subtract one remaining letter.
+    6. If no letters remain, display the game-over message,
+       pause for Enter, and end the program.
+    7. Otherwise, generate new statistics and repeat.
 
     Args:
         player_name: The player's validated name.
@@ -142,7 +146,6 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
     Returns:
         A dictionary containing the accepted starting statistics.
     """
-
     # The player begins with one letter for each character
     # in their name.
     letters_remaining = ...
@@ -179,7 +182,7 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
         if ...:
             print(WIZARD_GAME_OVER_MESSAGE)
             input("Press Enter to exit...")
-            exit()
+            sys.exit()
 
         # Generate a new set of stats for the next loop.
         stats = ...
@@ -221,7 +224,9 @@ def initialize_player() -> Player:
     # Create the Player object.
     #
     # HINT:
-    # The values you need are stored in the stats dictionary.
+    # Create the Player object using the accepted stats.
+    # Use stats["health"] as the player's max_health.
+    # Player automatically initializes current health to max_health.
     player = Player(
         name=...,
         money=...,
